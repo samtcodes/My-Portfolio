@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Samuel Teshome Tefera — Full‑Stack Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ---------- ROOT / THEME ---------- */
+    :root{--bg:#0b1020;--card:#0e1626;--muted:#9aa3b2;--accent1:#06b6d4;--accent2:#8b5cf6;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#e6eef6;background:linear-gradient(135deg,#07101b 0%, #081223 40%, #061018 100%);} 
+
+    /* ---------- NAV ---------- */
+    header{position:fixed;inset:0 0 auto 0;z-index:60;padding:14px 22px;backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent1));box-shadow:0 8px 32px rgba(11,16,32,.6)}
+    .brand h1{font-size:16px;margin:0}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600}
+    nav a:hover{color:#fff;background:var(--glass)}
+    .cta{padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#061018;font-weight:700}
+    .hamb{display:none;background:transparent;border:none;color:var(--muted);font-size:20px}
+
+    /* ---------- HERO ---------- */
+    .hero{min-height:88vh;display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;padding:90px 40px 60px}
+    .hero-left{max-width:780px}
+    .eyebrow{display:inline-block;background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:6px 10px;border-radius:999px;color:#021024;font-weight:700}
+    .title{font-size:48px;line-height:1.02;margin:18px 0;color:#fff}
+    .title .accent{background:linear-gradient(90deg,var(--accent2),var(--accent1));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:18px}
+    .hero-ctas{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer;border:none}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#021024}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* -------- HERO RIGHT CARD -------- */
+    .profile-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.04)}
+    .me{width:100%;height:280px;border-radius:12px;object-fit:cover;background:linear-gradient(90deg,var(--accent2),var(--accent1))}
+    .roles{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .chip{background:rgba(255,255,255,0.04);padding:8px 10px;border-radius:999px;font-weight:700;color:var(--muted)}
+
+    /* ---------- SECTIONS ---------- */
+    section{padding:60px 40px}
+    .container{max-width:1100px;margin:0 auto}
+    .section-title{font-size:28px;margin-bottom:12px}
+    .muted{color:var(--muted)}
+
+    /* ---------- SKILLS & CIRCLES ---------- */
+    .skills-grid{display:flex;gap:20px;flex-wrap:wrap}
+    .skill-card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);width:calc(33% - 13px)}
+    .circle{width:118px;height:118px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;background:conic-gradient(var(--accent1) 0%, var(--accent2) 60%, rgba(255,255,255,0.05) 60%);margin-bottom:10px}
+
+    /* ---------- PORTFOLIO GRID ---------- */
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+    .filter-btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);cursor:pointer}
+    .filter-btn.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#021024}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .project img{width:100%;height:190px;object-fit:cover;display:block}
+    .project-body{padding:14px}
+    .project h4{margin:0 0 6px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .project-links{display:flex;gap:8px;margin-top:10px}
+    .link{padding:8px 10px;border-radius:8px;background:rgba(0,0,0,0.35);font-weight:700;color:#fff;text-decoration:none}
+
+    /* ---------- SECURITY CARDS ---------- */
+    .report{display:flex;gap:12px;padding:14px;align-items:center}
+    .report .meta{flex:1}
+    .report .download{padding:8px 10px;border-radius:8px;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#021024;text-decoration:none}
+
+    /* ---------- CONTACT ---------- */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);color:#e6eef6}
+    .note{font-size:13px;color:var(--muted)}
+
+    /* ---------- FOOTER ---------- */
+    footer{padding:28px;text-align:center;color:var(--muted)}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media(max-width:1100px){
+      .hero{grid-template-columns:1fr 360px;padding:80px 22px}
+      .skill-card{width:calc(50% - 10px)}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:720px){
+      nav{display:none}
+      .hamb{display:block}
+      .hero{grid-template-columns:1fr;padding:120px 18px}
+      .skill-card{width:100%}
+      .grid{grid-template-columns:1fr}
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .glow{box-shadow:0 8px 40px rgba(139,92,246,.12)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Samuel Teshome Tefera</h1>
+        <div class="muted">Application Security Tester · Front-End Developer · UI/UX & Graphic Designer</div>
+      </div>
+    </div>
+
+    <nav aria-label="Primary nav">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#security">Security</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+
+    <button class="hamb" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+  </header>
+
+  <!-- HERO -->
+  <main>
+  <section class="hero" id="hero">
+    <div class="hero-left">
+      <span class="eyebrow">Available for hire</span>
+      <h2 class="title">I build beautiful, secure, and user‑centered web experiences. <span class="accent">Fast, accessible & resilient.</span></h2>
+      <p class="lead">Hi — I'm Samuel, a multi-disciplinary developer who blends Application Security Testing with user-focused front-end engineering and pixel-perfect design. I ship production-ready interfaces and harden them against real-world threats.</p>
+
+      <div class="hero-ctas">
+        <a href="#portfolio" class="btn btn-primary">See my projects</a>
+        <a href="#contact" class="btn btn-ghost">Work with me</a>
+      </div>
+
+      <div style="margin-top:18px;color:var(--muted)">Based in Addis Ababa • Open to remote work</div>
+    </div>
+
+    <aside class="profile-card">
+      <img src="https://via.placeholder.com/420x280.png?text=Samuel+Teshome" alt="Samuel Teshome" class="me">
+      <div class="roles">
+        <div class="chip">Front‑End</div>
+        <div class="chip">AppSec</div>
+        <div class="chip">UI/UX</div>
+        <div class="chip">Graphic</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <a href="#portfolio" class="cta">Portfolio</a>
+        <a href="mailto:samuel@example.com" class="filter-btn" style="align-self:center">Email</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal container">
+    <h3 class="section-title">About</h3>
+    <p class="muted">I combine a background in Application Security Testing with a strong front‑end engineering toolkit and a designer's eye. My workflow blends threat modeling, secure-by-design principles, responsive UI engineering, and brand-driven visuals. I enjoy collaborating with product teams to take ideas from concept to production — fast and secure.</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal container">
+    <h3 class="section-title">Skills & Expertise</h3>
+    <div class="skills-grid" style="margin-top:16px">
+      <div class="skill-card">
+        <div class="circle">95%</div>
+        <h4>HTML / CSS / Accessibility</h4>
+        <p class="muted">Semantic markup, ARIA, responsive patterns and performance-first CSS.</p>
+      </div>
+      <div class="skill-card">
+        <div class="circle">88%</div>
+        <h4>JavaScript / React</h4>
+        <p class="muted">Component architecture, state management, animations and testing.</p>
+      </div>
+      <div class="skill-card">
+        <div class="circle">84%</div>
+        <h4>Application Security</h4>
+        <p class="muted">OWASP Top 10, dynamic analysis with Burp, threat modeling and secure SDLC.</p>
+      </div>
+      <div class="skill-card">
+        <div class="circle">86%</div>
+        <h4>UI / UX Design</h4>
+        <p class="muted">Wireframes, prototypes, user research-informed interfaces and Figma flows.</p>
+      </div>
+      <div class="skill-card">
+        <div class="circle">90%</div>
+        <h4>Graphic Design</h4>
+        <p class="muted">Branding, posters, marketing assets and vector illustration.</p>
+      </div>
+      <div class="skill-card">
+        <div class="circle">80%</div>
+        <h4>DevOps & Deploy</h4>
+        <p class="muted">CI/CD, static hosting (Vercel, Netlify) and automation for secure releases.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="reveal container">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 class="section-title">Selected Work</h3>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="dev">Front‑End</button>
+        <button class="filter-btn" data-filter="ux">UI/UX</button>
+        <button class="filter-btn" data-filter="design">Graphic</button>
+        <button class="filter-btn" data-filter="sec">Security</button>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:18px">
+      <!-- Front-end project -->
+      <article class="project" data-cat="dev">
+        <img src="https://via.placeholder.com/800x500.png?text=Front+End+Project+Live" alt="Front-End Project">
+        <div class="project-body">
+          <h4>Interactive Dashboard — React</h4>
+          <p class="muted">Real-time data dashboard with custom charts, accessible tables, and responsive layout.</p>
+          <div class="project-links">
+            <a href="#" class="link" target="_blank" rel="noopener">Live Preview</a>
+            <a href="#" class="link" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- UI/UX case study -->
+      <article class="project" data-cat="ux">
+        <img src="https://via.placeholder.com/800x500.png?text=Mobile+UX+Flow" alt="UI/UX Case Study">
+        <div class="project-body">
+          <h4>Mobile App — UX Case Study</h4>
+          <p class="muted">High‑fidelity prototype, interaction flows and usability testing results (Figma).</p>
+          <div class="project-links">
+            <a href="#" class="link" target="_blank">Prototype</a>
+            <a href="#" class="link" target="_blank">Case Study</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Graphic design pack -->
+      <article class="project" data-cat="design">
+        <img src="https://via.placeholder.com/800x500.png?text=Brand+Campaign" alt="Graphic Design">
+        <div class="project-body">
+          <h4>Brand Campaign — Posters</h4>
+          <p class="muted">A series of marketing posters and social assets used for a real‑estate campaign.</p>
+          <div class="project-links">
+            <a href="#" class="link" target="_blank">Gallery</a>
+            <a href="#" class="link" target="_blank">Download Pack</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Security report -->
+      <article class="project" data-cat="sec">
+        <img src="https://via.placeholder.com/800x500.png?text=Security+Assessment" alt="Security Test">
+        <div class="project-body">
+          <h4>Web App — Security Assessment</h4>
+          <p class="muted">OWASP Top 10 analysis, proof‑of‑concepts and remediation guidance.</p>
+          <div class="project-links">
+            <a href="#" class="link" target="_blank">Read Summary</a>
+            <a href="/files/sample-security-report.pdf" class="link" download>Download Report</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- More placeholders (keeps layout consistent) -->
+      <article class="project" data-cat="dev">
+        <img src="https://via.placeholder.com/800x500.png?text=Ecommerce+UI" alt="Ecommerce UI">
+        <div class="project-body"><h4>E‑commerce UI</h4><p class="muted">Product listing, filters and cart UX.</p><div class="project-links"><a class="link">Preview</a><a class="link">GitHub</a></div></div>
+      </article>
+
+      <article class="project" data-cat="ux">
+        <img src="https://via.placeholder.com/800x500.png?text=Dashboard+UX" alt="Dashboard UX">
+        <div class="project-body"><h4>Analytics Dashboard</h4><p class="muted">Design system and component library in Figma.</p><div class="project-links"><a class="link">Figma</a><a class="link">Docs</a></div></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SECURITY / CASE STUDIES -->
+  <section id="security" class="reveal container">
+    <h3 class="section-title">Security & Case Studies</h3>
+    <div style="margin-top:12px">
+      <div class="report">
+        <div class="meta">
+          <strong>Mobile Banking App — PenTest (Summary)</strong>
+          <div class="muted">Identified critical session fixation issue; recommended secure cookie flags and session rotation.</div>
+        </div>
+        <a href="/files/mobile-banking-report.pdf" class="download" download>Download PDF</a>
+      </div>
+
+      <div class="report">
+        <div class="meta">
+          <strong>SaaS Platform — OWASP Top 10 Review</strong>
+          <div class="muted">Detailed findings, PoCs and code remediation examples.</div>
+        </div>
+        <a href="/files/saas-owasp-report.pdf" class="download" download>Download PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal container">
+    <h3 class="section-title">Contact</h3>
+    <div class="contact-grid">
+      <form id="contactForm" action="mailto:samuel@example.com" method="post" enctype="text/plain">
+        <input name="name" placeholder="Your name" required>
+        <input name="email" type="email" placeholder="your@email.com" required>
+        <input name="subject" placeholder="Subject" required>
+        <textarea name="message" rows="6" placeholder="How can I help?" required></textarea>
+        <div class="note">Or email me direct at <a href="mailto:samuel@example.com">samuel@example.com</a></div>
+        <button type="submit" class="cta" style="margin-top:12px">Send message</button>
+      </form>
+
+      <aside style="background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+        <h4>Availability</h4>
+        <p class="muted">Open to full-time and contract work — remote friendly.</p>
+        <h4 style="margin-top:12px">Quick links</h4>
+        <p class="muted"><a href="#portfolio">Portfolio</a> · <a href="#security">Security Reports</a> · <a href="https://github.com/" target="_blank">GitHub</a></p>
+        <div style="margin-top:14px;display:flex;gap:8px">
+          <a href="#" class="filter-btn">LinkedIn</a>
+          <a href="#" class="filter-btn">Dribbble</a>
+          <a href="#" class="filter-btn">Behance</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container muted">© 2025 Samuel Teshome Tefera — Built with care • Hosted anywhere (GitHub, Vercel, Netlify)</div>
+  </footer>
+
+  </main>
+
+  <script>
+    // Mobile nav toggle
+    const hamb = document.querySelector('.hamb');
+    const nav = document.querySelector('header nav');
+    hamb && hamb.addEventListener('click', ()=>{
+      nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+      nav.style.flexDirection = 'column';
+      nav.style.position = 'absolute';
+      nav.style.top = '70px';
+      nav.style.right = '22px';
+      nav.style.background = 'rgba(6,9,14,0.85)';
+      nav.style.padding = '12px';
+      nav.style.borderRadius = '10px';
+    });
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});},{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+    // Filters
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projects = document.querySelectorAll('.project');
+    filterBtns.forEach(btn=>btn.addEventListener('click', ()=>{
+      const f = btn.getAttribute('data-filter');
+      filterBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      projects.forEach(p=>{p.style.display = (f === 'all' || p.dataset.cat === f) ? 'block' : 'none';});
+    }));
+
+    // Contact form basic validation + feedback
+    const form = document.getElementById('contactForm');
+    form && form.addEventListener('submit', (e)=>{
+      if(!form.reportValidity()) return;
+      // show a friendly message before mail client opens
+      alert('Your email client will open to send the message. If it doesn\'t, use samuel@example.com');
+    });
+
+    // Make circles reflect percentages
+    document.querySelectorAll('.circle').forEach(el=>{
+      // simple random logic to vary conic gradient stop based on text (percentage)
+      const txt = el.textContent.trim();
+      const n = parseInt(txt.replace('%','')) || 75;
+      el.style.background = `conic-gradient(var(--accent1) 0% ${n}%, rgba(255,255,255,0.05) ${n}% 100%)`;
+    });
+  </script>
+</body>
+</html>
